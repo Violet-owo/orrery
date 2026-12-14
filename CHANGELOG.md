@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Login: works with Caelestia 2.6. The login screen failed with `module "modules" is not installed` and fell back to
+  the previous greeter; it now builds from Caelestia 2.5 and 2.6 alike (face login and error messages follow 2.6)
+
 ## 0.2.1beta2
 
 - **Fixed "invalid layout" on every apply** when Hyprland had no keyboard variant set: `hyprctl` prints an empty
