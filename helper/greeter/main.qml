@@ -1,7 +1,6 @@
 // Runs Caelestia's lock screen as a greeter (loaded by quickshell-greetd).
 import QtQuick
 import Quickshell
-import qs.modules
 import qs.modules.lock
 
 FocusScope {
@@ -13,8 +12,10 @@ FocusScope {
     // When set, quickshell-greetd shows its built-in login instead
     property string themeError: ""
 
-    // Clock font, loaded the same way the shell does
-    GSFLoader {}
+    // Clock font, loaded the same way the shell does (inline: Caelestia 2.6 dropped GSFLoader)
+    FontLoader {
+        source: Quickshell.shellPath("assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf")
+    }
 
     QtObject {
         id: greeterLock

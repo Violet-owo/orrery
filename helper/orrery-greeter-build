@@ -72,12 +72,13 @@ def main():
         # Lock.qml takes the real session lock: it must not be loadable in the greeter
         (shell / "modules/lock/Lock.qml").unlink()
         shutil.copyfile(a.data / "main.qml", shell / "_qsgreet-main.qml")
-        # Quickshell registers qs.* modules only when statically imported from the entry
+        # Quickshell registers qs.* modules only when statically imported from the entry.
+        # Only modules/lock: since Caelestia 2.6, modules/ itself holds no QML file and cannot be imported
         entry = a.entry.read_text()
         if entry.count("import QsGreet\n") != 1:
             die("quickshell-greetd entry.qml changed")
         (shell / "_qsgreet-entry.qml").write_text(
-            entry.replace("import QsGreet\n", 'import QsGreet\nimport "modules" as CaelestiaModules\nimport "modules/lock" as CaelestiaLock\n'))
+            entry.replace("import QsGreet\n", 'import QsGreet\nimport "modules/lock" as CaelestiaLock\n'))
 
         # Look: colours, wallpaper, picture and visual options only
         st = tmp / "state"

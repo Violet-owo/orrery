@@ -20,9 +20,11 @@ Scope {
 
     readonly property alias passwd: passwd
     readonly property alias fprint: fprint
-    readonly property alias howdy: howdy
+    readonly property alias howdy: howdy   // Caelestia up to 2.5
+    readonly property alias face: howdy    // Caelestia 2.6 and later
 
     property string lockMessage
+    property string passwordErrorMessage   // shown by Caelestia 2.6 for Pam.Error
     property int state
     property string buffer
 
@@ -48,6 +50,7 @@ Scope {
 
     function fail(newState: int, message: string): void {
         passwd.message = message;
+        passwordErrorMessage = newState === Pam.Error ? message : "";
         state = newState;
         flashMsg();
         stateReset.restart();
@@ -66,6 +69,7 @@ Scope {
             root.buffer = "";
             root.state = Pam.None;
             root.lockMessage = "";
+            root.passwordErrorMessage = "";
             Auth.login(Users.selectedName, secret);
         }
 
@@ -85,6 +89,7 @@ Scope {
         readonly property int maxTries: 0
         readonly property int state: Pam.None
         readonly property string message: ""
+        readonly property string errorMessage: ""
 
         function start(): void {}
         function abort(): void {}
@@ -95,6 +100,7 @@ Scope {
         id: fprint
     }
 
+    // Face (howdy, visage): one object, named face from Caelestia 2.6
     Unavailable {
         id: howdy
     }
