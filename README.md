@@ -135,11 +135,19 @@ tests/walls_live.sh                                           # against a real C
 
 Translations live in `ui/i18n/`: English strings are the keys.
 
+With little hardware to test on locally, [Claude Code](https://claude.com/claude-code) in the cloud is used for
+stability tests in Linux environments: running the test suite, checking compatibility with new Caelestia versions
+and preparing release packages.
+
 ## Italiano
 
 Orrery aggiunge a Caelestia le impostazioni che mancano: aree (`Super+S/D/M`…), tastiera, app predefinite, sfondi, barra, energia e batteria, retroilluminazione e login, i colori di Caelestia nelle altre app (anche Spotify) e l'elenco delle scorciatoie,
 con lo stesso stile e le stesse animazioni della shell. È in italiano e in inglese, e si usa anche solo da tastiera (`F1` per la guida).
 Le modifiche a Hyprland partono solo con **Applica**, e si possono annullare da **Stato**.
+
+Visto il poco hardware disponibile per i test in locale, per i test di stabilità in ambienti Linux si usa
+[Claude Code](https://claude.com/claude-code) in cloud: esecuzione dei test, verifica della compatibilità con le nuove
+versioni di Caelestia e preparazione dei pacchetti delle release.
 
 ## Credits and license
 
